@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+.venv/
+
+# DataPulse runtime state
+.datapulse/
+
+# Node / Next.js
+node_modules/
+web/.next/
+web/out/
+web/coverage/
+web/playwright-report/
+web/test-results/
+output/playwright/
+.npm-cache/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+!.env.example
+
+# Generated dashboard assets are produced by scripts/sync_dashboard_assets.py
+src/datapulse/dashboard/static/*
+!src/datapulse/dashboard/static/.gitkeep

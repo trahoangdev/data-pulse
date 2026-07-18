@@ -1,0 +1,3 @@
+[     357ms] [ERROR] Failed to load resource: the server responded with a status of 404 (File not found) @ http://127.0.0.1:3000/favicon.ico:0
+[     823ms] [ERROR] Failed to load resource: the server responded with a status of 404 (File not found) @ http://127.0.0.1:3000/run/__next.run.__PAGE__.txt?id=latest&_rsc=ntTkJ0Yp_5ohM2BX:0
+[     828ms] [ERROR] Failed to load resource: the server responded with a status of 404 (File not found) @ http://127.0.0.1:3000/datasets/__next.datasets.__PAGE__.txt?_rsc=BPPy5Pc_8rIvWuhg:0

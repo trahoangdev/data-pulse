@@ -1,0 +1,88 @@
+{
+  "report_schema_version": "1",
+  "run": {
+    "id": "20260721T103000123456Z-550e8400e29b41d4a716446655440005",
+    "status": "internal_error",
+    "started_at": "2026-07-21T10:30:00.123456Z",
+    "completed_at": "2026-07-21T10:30:00.223456Z",
+    "exit_code": 3
+  },
+  "dataset": {
+    "id": "vietnam-province-population",
+    "name": "Vietnam Population by Province",
+    "description": "Fictional population data used by the DataPulse demo",
+    "owner": "DataPulse demo",
+    "tags": []
+  },
+  "specification": {
+    "valid": true,
+    "path": "examples/population.yaml",
+    "spec_version": "1",
+    "canonical_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "redacted_configuration": {}
+  },
+  "source": {
+    "configured": {
+      "type": "local",
+      "path": "data/population-v1-valid.csv",
+      "format": "csv"
+    },
+    "effective": {
+      "type": "local",
+      "path": "data/population-v1-valid.csv",
+      "format": "csv"
+    },
+    "outcome": "not_started",
+    "http_metadata": null
+  },
+  "snapshot": null,
+  "baseline": null,
+  "profile": null,
+  "comparisons": {
+    "status": "not_evaluated",
+    "not_evaluated_reason": "The run ended because of an internal failure.",
+    "checksum": null,
+    "row_count": null,
+    "schema": null
+  },
+  "summary": {
+    "result": "INTERNAL_ERROR",
+    "total_findings": 1,
+    "by_severity": {
+      "info": 0,
+      "warning": 0,
+      "error": 0,
+      "fatal": 1
+    },
+    "by_stage": {
+      "internal": 1
+    }
+  },
+  "findings": [
+    {
+      "rule_id": "datapulse.internal",
+      "rule_type": "internal",
+      "stage": "internal",
+      "code": "internal.unexpected_exception",
+      "severity": "fatal",
+      "message": "DataPulse encountered an unexpected internal failure.",
+      "column": null,
+      "columns": null,
+      "affected_row_count": 0,
+      "sample_truncated": false,
+      "sample": [],
+      "current": {
+        "correlation_id": "error-example-001"
+      },
+      "expected": {}
+    }
+  ],
+  "runtime": {
+    "datapulse_version": "0.1.0",
+    "python_version": "3.12.0",
+    "platform": "example",
+    "elapsed_seconds": 0.1,
+    "state_directory": ".datapulse",
+    "parser_policy_version": "not_started"
+  }
+}

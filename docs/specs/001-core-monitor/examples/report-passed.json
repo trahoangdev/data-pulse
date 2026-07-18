@@ -1,0 +1,155 @@
+{
+  "report_schema_version": "1",
+  "run": {
+    "id": "20260718T103000123456Z-550e8400e29b41d4a716446655440000",
+    "status": "completed",
+    "started_at": "2026-07-18T10:30:00.123456Z",
+    "completed_at": "2026-07-18T10:30:01.123456Z",
+    "exit_code": 0
+  },
+  "dataset": {
+    "id": "vietnam-province-population",
+    "name": "Vietnam Population by Province",
+    "description": "Fictional population data used by the DataPulse demo",
+    "owner": "DataPulse demo",
+    "tags": [
+      "population",
+      "vietnam",
+      "province"
+    ]
+  },
+  "specification": {
+    "valid": true,
+    "path": "examples/population.yaml",
+    "spec_version": "1",
+    "canonical_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "redacted_configuration": {}
+  },
+  "source": {
+    "configured": {
+      "type": "local",
+      "path": "data/population-v1-valid.csv",
+      "format": "csv"
+    },
+    "effective": {
+      "type": "local",
+      "path": "data/population-v1-valid.csv",
+      "format": "csv"
+    },
+    "outcome": "success",
+    "http_metadata": null
+  },
+  "snapshot": {
+    "id": "20260718T103000223456Z-550e8400e29b41d4a716446655440001",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "size_bytes": 181,
+    "stored_path": ".datapulse/snapshots/vietnam-province-population/example/source.csv",
+    "retrieved_at": "2026-07-18T10:30:00.223456Z"
+  },
+  "baseline": null,
+  "profile": {
+    "row_count": 3,
+    "inference_policy_version": "inference-v1",
+    "columns": [
+      {
+        "name": "province_code",
+        "normalized_name": "province_code",
+        "declared_type": "string",
+        "inferred_type": "string",
+        "null_count": 0,
+        "unique_value_count": 3,
+        "examples": [
+          "01",
+          "79",
+          "48"
+        ],
+        "examples_truncated": false
+      },
+      {
+        "name": "province_name",
+        "normalized_name": "province_name",
+        "declared_type": "string",
+        "inferred_type": "string",
+        "null_count": 0,
+        "unique_value_count": 3,
+        "examples": [
+          "Hà Nội",
+          "Thành phố Hồ Chí Minh",
+          "Đà Nẵng"
+        ],
+        "examples_truncated": false
+      },
+      {
+        "name": "year",
+        "normalized_name": "year",
+        "declared_type": "integer",
+        "inferred_type": "integer",
+        "null_count": 0,
+        "unique_value_count": 1,
+        "examples": [
+          "2025"
+        ],
+        "examples_truncated": false
+      },
+      {
+        "name": "population",
+        "normalized_name": "population",
+        "declared_type": "integer",
+        "inferred_type": "integer",
+        "null_count": 0,
+        "unique_value_count": 3,
+        "examples": [
+          "8500000",
+          "9500000",
+          "1300000"
+        ],
+        "examples_truncated": false
+      }
+    ]
+  },
+  "comparisons": {
+    "status": "no_baseline",
+    "not_evaluated_reason": "No accepted baseline exists.",
+    "checksum": null,
+    "row_count": null,
+    "schema": null
+  },
+  "summary": {
+    "result": "PASSED",
+    "total_findings": 1,
+    "by_severity": {
+      "info": 1,
+      "warning": 0,
+      "error": 0,
+      "fatal": 0
+    },
+    "by_stage": {
+      "comparison": 1
+    }
+  },
+  "findings": [
+    {
+      "rule_id": "comparison.baseline",
+      "rule_type": "baseline",
+      "stage": "comparison",
+      "code": "comparison.no_baseline",
+      "severity": "info",
+      "message": "No accepted baseline exists for this dataset.",
+      "column": null,
+      "columns": null,
+      "affected_row_count": 0,
+      "sample_truncated": false,
+      "sample": [],
+      "current": {},
+      "expected": {}
+    }
+  ],
+  "runtime": {
+    "datapulse_version": "0.1.0",
+    "python_version": "3.12.0",
+    "platform": "example",
+    "elapsed_seconds": 1.0,
+    "state_directory": ".datapulse",
+    "parser_policy_version": "csv-v1"
+  }
+}

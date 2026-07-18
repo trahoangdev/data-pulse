@@ -1,0 +1,50 @@
+- generic [ref=e2]:
+  - link "Chuyển đến nội dung chính" [ref=e3] [cursor=pointer]:
+    - /url: "#main-content"
+  - complementary [ref=e4]:
+    - link "DataPulse — Tổng quan" [ref=e6] [cursor=pointer]:
+      - /url: /
+      - generic [ref=e7]: DP
+      - generic [ref=e8]:
+        - strong [ref=e9]: DATAPULSE
+        - generic [ref=e10]: DATA INTEGRITY SYSTEM
+    - navigation "Điều hướng chính" [ref=e14]:
+      - paragraph [ref=e15]: CONTROL ROOM
+      - link "01 Tổng quan" [ref=e16] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e17]: "01"
+        - generic [ref=e20]: Tổng quan
+      - link "02 Bộ dữ liệu" [ref=e21] [cursor=pointer]:
+        - /url: /datasets/
+        - generic [ref=e22]: "02"
+        - generic [ref=e27]: Bộ dữ liệu
+      - link "03 Lần chạy" [ref=e28] [cursor=pointer]:
+        - /url: /run/?id=latest
+        - generic [ref=e29]: "03"
+        - generic [ref=e35]: Lần chạy
+    - generic [ref=e38]:
+      - strong [ref=e39]: CORE CONNECTED
+      - generic [ref=e40]: API v1 · LOCAL ONLY
+  - generic [ref=e41]:
+    - banner [ref=e42]:
+      - generic [ref=e43]:
+        - text: WORKSPACE / LOCAL
+        - paragraph [ref=e44]: .datapulse / reports
+      - generic [ref=e45]:
+        - generic [ref=e46]: SYNC 08:42:16
+        - button "Bật giao diện tối" [ref=e47]
+    - complementary "Trạng thái pipeline" [ref=e50]:
+      - generic [ref=e51]: PIPELINE / LIVE
+      - list [ref=e52]:
+        - listitem [ref=e53]:
+          - generic [ref=e55]: SOURCE
+        - listitem [ref=e56]:
+          - generic [ref=e58]: PARSE
+        - listitem [ref=e59]:
+          - generic [ref=e61]: PROFILE
+        - listitem [ref=e62]:
+          - generic [ref=e64]: VALIDATE
+        - listitem [ref=e65]:
+          - generic [ref=e67]: REPORT
+    - main [ref=e68]:
+      - paragraph [ref=e79]: Đang đọc tín hiệu từ DataPulse core…

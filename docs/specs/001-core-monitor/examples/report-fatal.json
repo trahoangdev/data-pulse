@@ -1,0 +1,80 @@
+{
+  "report_schema_version": "1",
+  "run": {
+    "id": "20260720T103000123456Z-550e8400e29b41d4a716446655440004",
+    "status": "fatal",
+    "started_at": "2026-07-20T10:30:00.123456Z",
+    "completed_at": "2026-07-20T10:30:00.223456Z",
+    "exit_code": 2
+  },
+  "dataset": {
+    "id": null,
+    "name": null,
+    "description": null,
+    "owner": null,
+    "tags": []
+  },
+  "specification": {
+    "valid": false,
+    "path": "examples/invalid.yaml",
+    "spec_version": null,
+    "canonical_sha256": null,
+    "redacted_configuration": null
+  },
+  "source": {
+    "configured": null,
+    "effective": null,
+    "outcome": "not_started",
+    "http_metadata": null
+  },
+  "snapshot": null,
+  "baseline": null,
+  "profile": null,
+  "comparisons": {
+    "status": "not_evaluated",
+    "not_evaluated_reason": "Specification validation failed.",
+    "checksum": null,
+    "row_count": null,
+    "schema": null
+  },
+  "summary": {
+    "result": "FATAL",
+    "total_findings": 1,
+    "by_severity": {
+      "info": 0,
+      "warning": 0,
+      "error": 0,
+      "fatal": 1
+    },
+    "by_stage": {
+      "specification": 1
+    }
+  },
+  "findings": [
+    {
+      "rule_id": "datapulse.specification",
+      "rule_type": "specification",
+      "stage": "specification",
+      "code": "spec.validation_failed",
+      "severity": "fatal",
+      "message": "The dataset specification is invalid.",
+      "column": null,
+      "columns": null,
+      "affected_row_count": 0,
+      "sample_truncated": false,
+      "sample": [],
+      "current": {},
+      "expected": {
+        "spec_version": "1"
+      }
+    }
+  ],
+  "runtime": {
+    "datapulse_version": "0.1.0",
+    "python_version": "3.12.0",
+    "platform": "example",
+    "elapsed_seconds": 0.1,
+    "state_directory": ".datapulse",
+    "parser_policy_version": "not_started"
+  }
+}

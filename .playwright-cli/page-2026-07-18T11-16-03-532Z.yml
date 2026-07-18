@@ -1,0 +1,78 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - link "Chuyển đến nội dung chính" [ref=e3] [cursor=pointer]:
+      - /url: "#main-content"
+    - complementary [ref=e4]:
+      - link "DataPulse — Tổng quan" [ref=e6] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e7]: DP
+        - generic [ref=e8]:
+          - strong [ref=e9]: DATAPULSE
+          - generic [ref=e10]: DATA INTEGRITY SYSTEM
+      - navigation "Điều hướng chính" [ref=e14]:
+        - paragraph [ref=e15]: CONTROL ROOM
+        - link "01 Tổng quan" [ref=e16] [cursor=pointer]:
+          - /url: /
+          - generic [ref=e17]: "01"
+          - generic [ref=e20]: Tổng quan
+        - link "02 Bộ dữ liệu" [ref=e21] [cursor=pointer]:
+          - /url: /datasets/
+          - generic [ref=e22]: "02"
+          - generic [ref=e27]: Bộ dữ liệu
+        - link "03 Lần chạy" [ref=e28] [cursor=pointer]:
+          - /url: /run/?id=latest
+          - generic [ref=e29]: "03"
+          - generic [ref=e35]: Lần chạy
+      - generic [ref=e38]:
+        - strong [ref=e39]: CORE CONNECTED
+        - generic [ref=e40]: API v1 · LOCAL ONLY
+    - generic [ref=e41]:
+      - banner [ref=e42]:
+        - generic [ref=e43]:
+          - text: WORKSPACE / LOCAL
+          - paragraph [ref=e44]: .datapulse / reports
+        - generic [ref=e45]:
+          - generic [ref=e46]: SYNC 08:42:16
+          - button "Bật giao diện tối" [ref=e47]
+      - complementary "Trạng thái pipeline" [ref=e50]:
+        - generic [ref=e51]: PIPELINE / LIVE
+        - list [ref=e52]:
+          - listitem [ref=e53]:
+            - generic [ref=e55]: SOURCE
+          - listitem [ref=e56]:
+            - generic [ref=e58]: PARSE
+          - listitem [ref=e59]:
+            - generic [ref=e61]: PROFILE
+          - listitem [ref=e62]:
+            - generic [ref=e64]: VALIDATE
+          - listitem [ref=e65]:
+            - generic [ref=e67]: REPORT
+      - main [ref=e68]:
+        - generic [ref=e277]:
+          - link "Trở lại bộ dữ liệu" [ref=e278] [cursor=pointer]:
+            - /url: /datasets/
+          - generic [ref=e281]:
+            - generic [ref=e282]:
+              - generic [ref=e283]: DATASET / vietnam-province-population
+              - heading "Dân số theo tỉnh" [level=1] [ref=e284]
+              - paragraph [ref=e285]: Theo dõi biến động dân số cấp tỉnh qua từng kỳ công bố.
+            - generic [ref=e286]: Không đạt
+          - generic [ref=e289]:
+            - article [ref=e290]:
+              - generic [ref=e294]: Lần chạy gần nhất
+              - strong [ref=e295]: 17:30 19 thg 7, 2026
+            - article [ref=e296]:
+              - generic [ref=e299]: Số dòng
+              - strong [ref=e300]: "63"
+            - article [ref=e301]:
+              - generic [ref=e309]: Baseline
+              - strong [ref=e310]: 20260718T1030…440001
+          - generic [ref=e311]:
+            - generic [ref=e312]:
+              - text: LATEST RUN / INVESTIGATE
+              - heading "20260719T1030…440002" [level=2] [ref=e313]
+              - paragraph [ref=e314]: Mở lần chạy để xem findings, profile, schema diff và comparison với baseline hiện tại.
+            - link [ref=e315] [cursor=pointer]:
+              - /url: /run/?id=20260719T103000123456Z-550e8400e29b41d4a716446655440002
+              - button "Điều tra lần chạy" [ref=e316]
+  - alert [ref=e80]: Chi tiết bộ dữ liệu — DataPulse

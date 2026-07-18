@@ -1,0 +1,119 @@
+[build-system]
+requires = ["hatchling>=1.28,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "datapulse-vn"
+dynamic = ["version"]
+description = "Local-first monitoring for public CSV and XLSX datasets"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "DataPulse VN contributors" }]
+keywords = ["data-quality", "csv", "xlsx", "monitoring", "cli"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Environment :: Console",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Typing :: Typed",
+]
+dependencies = [
+  "filelock>=3.31,<4",
+  "httpx>=0.28,<0.29",
+  "openpyxl>=3.1.5,<4",
+  "polars>=1.42,<2",
+  "pydantic>=2.13,<3",
+  "ruamel.yaml>=0.19,<0.20",
+  "typer>=0.27,<1",
+]
+
+[project.optional-dependencies]
+dashboard = [
+  "fastapi>=0.139,<0.140",
+  "uvicorn>=0.51,<0.52",
+]
+dev = [
+  "build>=1.4,<2",
+  "httpx>=0.28,<0.29",
+  "jsonschema>=4.26,<5",
+  "pre-commit>=4.5,<5",
+  "pyright>=1.1.411,<2",
+  "pytest>=9.1,<10",
+  "pytest-cov>=7.1,<8",
+  "ruff>=0.15.22,<0.16",
+]
+
+[project.scripts]
+datapulse = "datapulse.cli.app:main"
+
+[tool.hatch.version]
+path = "src/datapulse/version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/datapulse"]
+artifacts = ["src/datapulse/dashboard/static/**"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/tests",
+  "/scripts",
+  "/docs",
+  "/README.md",
+  "/CONTRIBUTING.md",
+  "/pyproject.toml",
+]
+artifacts = ["src/datapulse/dashboard/static/**"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests", "scripts"]
+extend-exclude = ["src/datapulse/dashboard/static"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC", "RUF"]
+ignore = ["B008"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["datapulse"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.pyright]
+pythonVersion = "3.12"
+typeCheckingMode = "strict"
+include = ["src", "tests", "scripts"]
+exclude = ["src/datapulse/dashboard/static"]
+venvPath = "."
+venv = ".venv"
+reportMissingTypeStubs = "none"
+reportUnknownMemberType = "none"
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+addopts = "-ra --strict-config --strict-markers"
+testpaths = ["tests"]
+markers = [
+  "contract: machine-contract tests",
+  "integration: filesystem/network-boundary integration tests",
+  "e2e: end-to-end tests",
+  "dashboard: optional dashboard tests",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["datapulse"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_also = [
+  "if TYPE_CHECKING:",
+  "if __name__ == .__main__.:",
+]

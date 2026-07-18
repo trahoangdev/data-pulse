@@ -1,0 +1,94 @@
+spec_version: "1"
+
+dataset:
+  id: vietnam-province-population
+  name: Vietnam Population by Province
+  description: Fictional population data used by the DataPulse demo
+  owner: DataPulse demo
+  tags:
+    - population
+    - vietnam
+    - province
+
+source:
+  type: local
+  path: data/population-v1-valid.csv
+  format: csv
+  max_size_mb: 50
+
+parser:
+  csv:
+    encoding: utf-8
+    delimiter: ","
+    header_row: 1
+    max_rows: 1000000
+    max_columns: 100
+
+schema:
+  allow_extra_columns: false
+  column_name_matching: exact
+  empty_string_is_null: true
+  whitespace_only_is_null: true
+  columns:
+    province_code:
+      type: string
+      required: true
+      nullable: false
+      unique: false
+    province_name:
+      type: string
+      required: true
+      nullable: false
+    year:
+      type: integer
+      required: true
+      nullable: false
+      min: 2000
+      max: 2100
+    population:
+      type: integer
+      required: true
+      nullable: false
+      min: 0
+
+rules:
+  - id: valid-province-code
+    type: reference
+    column: province_code
+    reference: vn_administrative_units
+    reference_field: code
+    reference_version: bundled
+    severity: error
+  - id: no-duplicate-province-year
+    type: unique_combination
+    columns:
+      - province_code
+      - year
+    severity: error
+  - id: population-null-threshold
+    type: null_percentage
+    column: population
+    max: 0
+    severity: error
+
+change_detection:
+  baseline_policy: latest_passing
+  checksum:
+    enabled: true
+    severity: info
+  row_count:
+    maximum_decrease_percentage: 10
+    maximum_increase_percentage: 30
+    severity: warning
+  schema:
+    detect_added_columns: true
+    detect_removed_columns: true
+    detect_type_changes: true
+
+reporting:
+  output_directory: .datapulse/reports
+  formats:
+    - json
+    - markdown
+  sample_limit: 20
+  include_full_rows: false
